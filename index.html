@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeitorFree — Leitor de Texto em Voz Alta 100% Offline para Android</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --accent: #06b6d4;
+      --grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAV */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; color: var(--text); }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--grad);
+      display: grid; place-items: center; color: #fff; font-weight: 900;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+    .brand span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* HERO */
+    .hero { text-align: center; padding: 64px 0 48px; }
+    .pill {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+      background: rgba(6, 182, 212, 0.12); color: var(--accent); border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; line-height: 1.12; margin-bottom: 16px; letter-spacing: -1px; }
+    h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { max-width: 640px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
+
+    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      text-decoration: none; cursor: pointer; border: none; transition: transform 0.15s, opacity 0.15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* DEMO BOX */
+    .demo-section { margin: 20px auto 56px; }
+    .demo-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+    .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .demo-header h2 { font-size: 16px; color: var(--accent); }
+    textarea {
+      width: 100%; min-height: 115px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; color: var(--text); font-size: 15.5px; line-height: 1.6;
+      resize: vertical; outline: none; margin-bottom: 14px;
+    }
+    textarea:focus { border-color: var(--primary); }
+    .demo-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    select {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    }
+
+    /* FEATURES */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 56px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .card-icon { font-size: 24px; margin-bottom: 10px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* STACK & FOOTER */
+    .stack {
+      text-align: center; padding: 32px 20px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; margin-bottom: 40px;
+    }
+    .tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .tag {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+
+    footer { text-align: center; padding: 24px 0 40px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--border); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <div class="logo">L</div>
+        Leitor<span>Free</span>
+      </a>
+      <a class="btn btn-outline" href="https://github.com/lucaslpds10/LeitorFree" target="_blank" rel="noopener">
+        Ver no GitHub
+      </a>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">ANDROID NATIVO • 100% OFFLINE • ZERO TELEMETRIA</div>
+      <h1>Transforme qualquer texto em <span>áudio natural</span> no Android.</h1>
+      <p class="subtitle">
+        Um aplicativo leve, gratuito e sem limite de caracteres, desenvolvido em Kotlin com motor nativo Android Text-to-Speech e build automatizado via GitHub Actions.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="./LeitorFree.apk" download="LeitorFree.apk">
+  ⬇️ Baixar APK (Android)
+</a>
+          ⬇️ Baixar APK (Android)
+        </a>
+        <a class="btn btn-outline" href="#demo">
+          ▶️ Testar Demo no Navegador
+        </a>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo">
+      <div class="demo-card">
+        <div class="demo-header">
+          <h2>🔊 Demonstração Interativa (Web Speech API)</h2>
+          <span style="font-size:12.5px; color:var(--muted);">Teste direto aqui sem instalar nada</span>
+        </div>
+        <textarea id="demoText">Olá! Este é o LeitorFree. No aplicativo Android, você ouve textos e arquivos com destaque frase por frase, controle de velocidade e tom de voz, totalmente offline e gratuito.</textarea>
+        <div class="demo-controls">
+          <button class="btn btn-primary" onclick="playDemo()">▶ Ouvir Texto</button>
+          <button class="btn btn-outline" onclick="stopDemo()">⏹ Parar</button>
+          <select id="demoSpeed">
+            <option value="0.85">0.85x</option>
+            <option value="1" selected>1.0x (Normal)</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>100% Offline</h3>
+        <p>Usa o motor Android Text-to-Speech do próprio aparelho, sem depender de servidores pagos ou gastar dados móveis.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Leitura Sincronizada</h3>
+        <p>Destaque frase por frase em tempo real com navegação rápida para avançar, voltar ou clicar em qualquer trecho.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎛️</div>
+        <h3>Estúdio de Voz</h3>
+        <p>Ajuste fino de velocidade, tom (pitch), troca de vozes instaladas no sistema e biblioteca local de documentos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Privacidade Total</h3>
+        <p>Código aberto, sem anúncios intrusivos, sem login obrigatório e sem coleta de dados pessoais.</p>
+      </div>
+    </section>
+
+    <section class="stack">
+      <h3>Arquitetura & Engenharia</h3>
+      <div class="tags">
+        <span class="tag">Kotlin</span>
+        <span class="tag">Android SDK 35</span>
+        <span class="tag">Android TextToSpeech</span>
+        <span class="tag">WebView JS Bridge</span>
+        <span class="tag">GitHub Actions (CI/CD)</span>
+        <span class="tag">Gradle</span>
+      </div>
+    </section>
+
+    <footer>
+      Desenvolvido por <strong>Lucas Pedroso Santos</strong> •
+      <a href="https://github.com/lucaslpds10/LeitorFree" target="_blank" rel="noopener">Repositório</a> •
+      <a href="https://linkedin.com/in/lucas-santos-dev-jr/" target="_blank" rel="noopener">LinkedIn</a>
+    </footer>
+  </div>
+
+  <script>
+    function playDemo() {
+      if (!("speechSynthesis" in window)) {
+        alert("Seu navegador não suporta síntese de voz.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const text = document.getElementById("demoText").value.trim();
+      if (!text) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "pt-BR";
+      u.rate = parseFloat(document.getElementById("demoSpeed").value);
+      window.speechSynthesis.speak(u);
+    }
+    function stopDemo() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+  </script>
+</body>
+</html>
