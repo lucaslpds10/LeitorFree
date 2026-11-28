@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LeitorFree</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --accent: #06b6d4;
+      --grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      --highlight: rgba(99, 102, 241, 0.28);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --highlight: rgba(99, 102, 241, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* HEADER */
+    .header {
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--grad);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 16px;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-name span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge-free {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15); color: var(--accent); border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); display: grid; place-items: center;
+      font-size: 16px; cursor: pointer;
+    }
+
+    /* VIEWS */
+    .content { flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 155px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* READER CARD */
+    .doc-header { display: flex; gap: 8px; margin-bottom: 12px; }
+    .doc-title {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 600; outline: none;
+    }
+
+    .reader-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; min-height: 300px; position: relative;
+    }
+    #editor {
+      width: 100%; min-height: 270px; background: transparent; border: none; outline: none;
+      color: var(--text); font-size: 16.5px; line-height: 1.75; resize: none;
+    }
+    #readingView {
+      display: none; font-size: 16.5px; line-height: 1.85; white-space: pre-wrap;
+    }
+    .sentence { border-radius: 6px; padding: 2px 4px; transition: 0.15s; cursor: pointer; }
+    .sentence.active { background: var(--highlight); color: var(--text); font-weight: 600; }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
+    .chip {
+      flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+
+    /* FLOATING PLAYER */
+    .player-dock {
+      position: fixed; left: 12px; right: 12px; bottom: 72px;
+      background: rgba(19, 28, 49, 0.92); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); z-index: 20;
+    }
+    body.light .player-dock { background: rgba(255, 255, 255, 0.94); }
+
+    .player-info { display: flex; flex-direction: column; max-width: 34%; }
+    .player-status { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .player-voice { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .player-btns { display: flex; align-items: center; gap: 10px; }
+    .ctrl-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--surface-2);
+      color: var(--text); font-size: 15px; display: grid; place-items: center; cursor: pointer;
+    }
+    .play-main {
+      width: 48px; height: 48px; border-radius: 50%; border: none; background: var(--grad);
+      color: #fff; font-size: 18px; display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+    }
+    .speed-pill {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 62px;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted); display: flex;
+      flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--accent); }
+    .tab-btn span.ico { font-size: 18px; }
+
+    /* LISTS & CARDS */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 10px;
+    }
+    .card-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .btn-primary {
+      background: var(--grad); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); margin: 8px 0 14px; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">L</div>
+      <div class="brand-name">Leitor<span>Free</span></div>
+      <span class="badge-free">OFFLINE AI</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="icon-btn" onclick="openNativeFile()" title="Importar TXT">📄</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="Tema">🌓</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- TAB 1: LEITOR -->
+    <section id="view-reader" class="view active">
+      <div class="doc-header">
+        <input id="docTitle" class="doc-title" value="Bem-vindo ao LeitorFree" />
+        <button class="btn-primary" onclick="saveDoc()">Salvar</button>
+      </div>
+
+      <div class="reader-box">
+        <textarea id="editor" placeholder="Cole qualquer texto aqui para ouvir com voz natural...">Bem-vindo ao LeitorFree! Um leitor de textos rápido, gratuito e 100% compatível com seu Android.
+
+Toque no botão de Play abaixo para ouvir com destaque frase por frase. Você pode ajustar a velocidade, o tom da voz, importar arquivos de texto e salvar seus documentos na biblioteca offline.</textarea>
+        <div id="readingView"></div>
+      </div>
+
+      <div class="chips">
+        <button class="chip" onclick="loadSample('story')">📖 Conto</button>
+        <button class="chip" onclick="loadSample('study')">🎓 Revisão de Estudos</button>
+        <button class="chip" onclick="loadSample('podcast')">🎙️ Roteiro Podcast</button>
+        <button class="chip" onclick="clearEditor()">🧹 Limpar</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOZES -->
+    <section id="view-voices" class="view">
+      <h3 style="margin-bottom:10px;">Vozes do Dispositivo</h3>
+      <div id="voicesContainer"></div>
+    </section>
+
+    <!-- TAB 3: BIBLIOTECA -->
+    <section id="view-library" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>Sua Biblioteca</h3>
+        <button class="btn-primary" onclick="newDoc()">+ Novo</button>
+      </div>
+      <div id="libraryContainer"></div>
+    </section>
+
+    <!-- TAB 4: AJUSTES -->
+    <section id="view-settings" class="view">
+      <h3 style="margin-bottom:12px;">Estúdio de Voz</h3>
+      <div class="card">
+        <label style="font-size:13px; color:var(--muted);">Velocidade (<span id="rateVal">1.0</span>x)</label>
+        <input id="rateRange" type="range" min="0.5" max="2.5" step="0.1" value="1.0" oninput="updateAudioParams()" />
+
+        <label style="font-size:13px; color:var(--muted);">Tom / Pitch (<span id="pitchVal">1.0</span>)</label>
+        <input id="pitchRange" type="range" min="0.5" max="1.6" step="0.05" value="1.0" oninput="updateAudioParams()" />
+      </div>
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:4px;">Sobre o LeitorFree</div>
+        <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
+          Motor nativo Android Text-to-Speech (TTS). Funciona offline, sem limites de caracteres e sem coleta de dados pessoais.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PLAYER FLUTUANTE -->
+  <div class="player-dock">
+    <div class="player-info">
+      <span class="player-status" id="playerStatus">Pronto</span>
+      <span class="player-voice" id="playerVoice">Voz Padrão (PT-BR)</span>
+    </div>
+    <div class="player-btns">
+      <button class="ctrl-btn" onclick="skip(-1)">↺</button>
+      <button class="play-main" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="ctrl-btn" onclick="skip(1)">↻</button>
+    </div>
+    <button class="speed-pill" id="speedPill" onclick="cycleSpeed()">1.0x</button>
+  </div>
+
+  <!-- NAVEGAÇÃO INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="tab-btn active" onclick="switchTab('reader', this)"><span class="ico">📖</span>Leitor</button>
+    <button class="tab-btn" onclick="switchTab('voices', this)"><span class="ico">🗣️</span>Vozes</button>
+    <button class="tab-btn" onclick="switchTab('library', this)"><span class="ico">📚</span>Biblioteca</button>
+    <button class="tab-btn" onclick="switchTab('settings', this)"><span class="ico">🎛️</span>Estúdio</button>
+  </nav>
+
+  <script>
+    const isAndroid = typeof window.AndroidTTS !== "undefined";
+    let sentences = [];
+    let currentIdx = 0;
+    let isPlaying = false;
+    let rate = 1.0;
+    let pitch = 1.0;
+    let selectedVoice = "";
+
+    const editor = document.getElementById("editor");
+    const readingView = document.getElementById("readingView");
+    const playBtn = document.getElementById("playBtn");
+    const playerStatus = document.getElementById("playerStatus");
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      btn.classList.add("active");
+      if (name === "voices") renderVoices();
+      if (name === "library") renderLibrary();
+    }
+
+    function splitSentences(text) {
+      return text.match(/[^.!?\n]+[.!?\n]*/g)?.map(s => s.trim()).filter(Boolean) || [];
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopPlayback();
+        return;
+      }
+      const text = editor.value.trim();
+      if (!text) return;
+      sentences = splitSentences(text);
+      if (currentIdx >= sentences.length) currentIdx = 0;
+
+      readingView.innerHTML = sentences.map((s, i) =>
+        `<span class="sentence" id="s-${i}" onclick="jumpTo(${i})">${escapeHtml(s)} </span>`
+      ).join("");
+      editor.style.display = "none";
+      readingView.style.display = "block";
+
+      isPlaying = true;
+      playBtn.textContent = "⏸";
+      playerStatus.textContent = "Lendo...";
+      speakCurrent();
+    }
+
+    function speakCurrent() {
+      if (!isPlaying || currentIdx >= sentences.length) {
+        stopPlayback();
+        return;
+      }
+      document.querySelectorAll(".sentence.active").forEach(el => el.classList.remove("active"));
+      const el = document.getElementById("s-" + currentIdx);
+      if (el) {
+        el.classList.add("active");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const text = sentences[currentIdx];
+      if (isAndroid) {
+        AndroidTTS.speak(text, "utt_" + currentIdx, rate, pitch, selectedVoice);
+      } else if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "pt-BR";
+        u.rate = rate;
+        u.pitch = pitch;
+        u.onend = () => { if (isPlaying) { currentIdx++; speakCurrent(); } };
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    window.onTTSDone = function() {
+      if (isPlaying) {
+        currentIdx++;
+        speakCurrent();
+      }
+    };
+
+    function stopPlayback() {
+      isPlaying = false;
+      playBtn.textContent = "▶";
+      playerStatus.textContent = "Pronto";
+      if (isAndroid) AndroidTTS.stop();
+      else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      readingView.style.display = "none";
+      editor.style.display = "block";
+    }
+
+    function jumpTo(i) {
+      currentIdx = i;
+      isPlaying = true;
+      playBtn.textContent = "⏸";
+      speakCurrent();
+    }
+
+    function skip(delta) {
+      if (!sentences.length) return;
+      currentIdx = Math.max(0, Math.min(sentences.length - 1, currentIdx + delta));
+      if (isPlaying) speakCurrent();
+    }
+
+    function cycleSpeed() {
+      const speeds = [0.8, 1.0, 1.25, 1.5, 2.0];
+      const next = speeds[(speeds.indexOf(rate) + 1) % speeds.length] || 1.0;
+      rate = next;
+      document.getElementById("rateRange").value = rate;
+      updateAudioParams();
+    }
+
+    function updateAudioParams() {
+      rate = parseFloat(document.getElementById("rateRange").value);
+      pitch = parseFloat(document.getElementById("pitchRange").value);
+      document.getElementById("rateVal").textContent = rate.toFixed(1);
+      document.getElementById("pitchVal").textContent = pitch.toFixed(2);
+      document.getElementById("speedPill").textContent = rate.toFixed(1) + "x";
+    }
+
+    function renderVoices() {
+      const box = document.getElementById("voicesContainer");
+      if (!isAndroid) {
+        box.innerHTML = `<div class="card">No Android, todas as vozes instaladas no Google Speech aparecem aqui automaticamente.</div>`;
+        return;
+      }
+      const list = JSON.parse(AndroidTTS.getVoices() || "[]").slice(0, 35);
+      box.innerHTML = list.map(v => `
+        <div class="card card-row">
+          <div>
+            <div style="font-weight:700; font-size:13.5px;">${escapeHtml(v.label)}</div>
+            <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(v.locale)}</div>
+          </div>
+          <button class="btn-ghost" onclick="pickVoice('${v.name}', '${escapeHtml(v.label)}')">Usar</button>
+        </div>
+      `).join("");
+    }
+
+    function pickVoice(name, label) {
+      selectedVoice = name;
+      document.getElementById("playerVoice").textContent = label;
+    }
+
+    // BIBLIOTECA (LOCALSTORAGE)
+    function getLibrary() { return JSON.parse(localStorage.getItem("leitorfree_docs") || "[]"); }
+    function saveDoc() {
+      const title = document.getElementById("docTitle").value.trim() || "Sem título";
+      const content = editor.value.trim();
+      const docs = getLibrary();
+      docs.unshift({ id: Date.now(), title, content, date: new Date().toLocaleDateString("pt-BR") });
+      localStorage.setItem("leitorfree_docs", JSON.stringify(docs.slice(0, 50)));
+      playerStatus.textContent = "Salvo!";
+      setTimeout(() => { if (!isPlaying) playerStatus.textContent = "Pronto"; }, 1400);
+    }
+
+    function renderLibrary() {
+      const docs = getLibrary();
+      const box = document.getElementById("libraryContainer");
+      box.innerHTML = docs.length ? docs.map(d => `
+        <div class="card card-row">
+          <div>
+            <div style="font-weight:700;">${escapeHtml(d.title)}</div>
+            <div style="font-size:11.5px; color:var(--muted);">${d.date}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost" onclick="openDoc(${d.id})">Abrir</button>
+            <button class="btn-ghost" onclick="delDoc(${d.id})">🗑️</button>
+          </div>
+        </div>
+      `).join("") : `<div class="card" style="color:var(--muted);">Nenhum documento salvo ainda.</div>`;
+    }
+
+    function openDoc(id) {
+      const doc = getLibrary().find(d => d.id === id);
+      if (!doc) return;
+      stopPlayback();
+      document.getElementById("docTitle").value = doc.title;
+      editor.value = doc.content;
+      switchTab("reader", document.querySelector(".tab-btn"));
+    }
+
+    function delDoc(id) {
+      const docs = getLibrary().filter(d => d.id !== id);
+      localStorage.setItem("leitorfree_docs", JSON.stringify(docs));
+      renderLibrary();
+    }
+
+    function newDoc() {
+      stopPlayback();
+      document.getElementById("docTitle").value = "Novo Texto";
+      editor.value = "";
+      switchTab("reader", document.querySelector(".tab-btn"));
+    }
+
+    function openNativeFile() {
+      if (isAndroid) AndroidTTS.openFilePicker();
+      else alert("Importação nativa disponível no aplicativo Android.");
+    }
+
+    window.onNativeFileLoaded = function(text) {
+      stopPlayback();
+      editor.value = text;
+      document.getElementById("docTitle").value = "Arquivo Importado";
+    };
+
+    function loadSample(type) {
+      stopPlayback();
+      const map = {
+        story: ["Conto Rápido", "A chuva caía fina sobre o asfalto quente quando o trem finalmente apitou na estação. Era o começo de uma nova jornada."],
+        study: ["Revisão de Estudos", "A arquitetura cliente-servidor divide responsabilidades entre quem solicita recursos e quem os processa, garantindo escalabilidade e segurança."],
+        podcast: ["Roteiro Podcast", "Fala galera! Bem-vindos a mais um episódio do nosso canal. Hoje vamos testar a leitura natural diretamente no celular, sem gastar internet!"]
+      };
+      document.getElementById("docTitle").value = map[type][0];
+      editor.value = map[type][1];
+    }
+
+    function clearEditor() { stopPlayback(); editor.value = ""; }
+    function toggleTheme() { document.body.classList.toggle("light"); }
+  </script>
+</body>
+</html>
