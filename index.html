@@ -15,93 +15,555 @@
       --primary: #6366f1;
       --accent: #06b6d4;
       --grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      --highlight: rgba(99, 102, 241, 0.3);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAV */
     nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 20px 0; border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; color: var(--text); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      text-decoration: none;
+      color: var(--text);
+    }
     .logo {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--grad);
-      display: grid; place-items: center; color: #fff; font-weight: 900;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
     }
-    .brand span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-    .hero { text-align: center; padding: 56px 0 40px; }
-    .pill {
-      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
-      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
-      background: rgba(6, 182, 212, 0.12); color: var(--accent); border: 1px solid rgba(6, 182, 212, 0.3);
+    .brand span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; line-height: 1.12; margin-bottom: 16px; letter-spacing: -1px; }
-    h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { max-width: 640px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
 
-    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    /* HERO RESPONSIVO (2 COLUNAS NO PC, EMPILHADO NO CELULAR) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+      padding: 48px 0 56px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.5vw, 48px);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      letter-spacing: -0.8px;
+    }
+    h1 span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 17px);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .btn {
-      padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 15px;
-      text-decoration: none; cursor: pointer; border: none; transition: transform 0.15s, opacity 0.15s;
-      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     .btn:hover { transform: translateY(-2px); opacity: 0.95; }
-    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35); }
-    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-
-    .demo-section { margin: 20px auto 40px; }
-    .demo-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 24px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
     }
-    .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
-    .demo-header h2 { font-size: 16px; color: var(--accent); }
-
-    .video-wrap {
-      display: flex; justify-content: center; background: #000;
-      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
-    }
-    .video-wrap video {
-      width: 100%; max-height: 540px; display: block; outline: none;
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    textarea {
-      width: 100%; min-height: 115px; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; color: var(--text); font-size: 15.5px; line-height: 1.6;
-      resize: vertical; outline: none; margin-bottom: 14px;
-    }
-    textarea:focus { border-color: var(--primary); }
-    .demo-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    select {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    /* SELETOR DO MOCKUP (SIMULADOR / VÍDEO) */
+    .phone-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 56px; }
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    /* MOLDURA REALISTA DE SMARTPHONE */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 9 / 18.8;
+      background: #020617;
+      border-radius: 42px;
+      padding: 11px;
+      border: 3px solid #334155;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+    }
+
+    /* Botões laterais do celular */
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: 110px;
+      width: 3px;
+      height: 46px;
+      background: #475569;
+      border-radius: 0 3px 3px 0;
+    }
+    .phone-frame::after {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 95px;
+      width: 3px;
+      height: 78px;
+      background: #475569;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #0b1120;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Barra de status Android */
+    .phone-statusbar {
+      height: 28px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: #131c31;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .phone-camera {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #020617;
+      border: 2px solid #1e293b;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .phone-homebar {
+      height: 16px;
+      display: grid;
+      place-items: center;
+      background: #131c31;
+      flex-shrink: 0;
+    }
+    .phone-homebar span {
+      width: 96px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.4);
+    }
+
+    /* CONTEÚDO: MODO SIMULADOR DO APP */
+    .phone-panel {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .phone-panel.active { display: flex; }
+
+    .sim-app {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #0b1120;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+    .sim-app.light {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .sim-header {
+      padding: 10px 14px;
+      background: #131c31;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sim-app.light .sim-header { background: #ffffff; border-color: #e2e8f0; }
+
+    .sim-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .sim-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--grad);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .sim-theme-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .sim-body {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sim-box {
+      flex: 1;
+      background: #131c31;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sim-app.light .sim-box { background: #ffffff; border-color: #e2e8f0; }
+
+    #simEditor {
+      width: 100%;
+      flex: 1;
+      min-height: 165px;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    #simReading {
+      display: none;
+      flex: 1;
+      font-size: 13px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+    .sim-sentence {
+      border-radius: 4px;
+      padding: 1px 3px;
+      cursor: pointer;
+    }
+    .sim-sentence.speaking {
+      background: rgba(99, 102, 241, 0.35);
+      font-weight: 600;
+    }
+    .sim-app.light .sim-sentence.speaking { background: rgba(99, 102, 241, 0.2); }
+
+    .sim-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sim-chip {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #1e293b;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .sim-app.light .sim-chip { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+
+    /* Player flutuante dentro do celular */
+    .sim-dock {
+      margin: 0 10px 8px;
+      padding: 8px 10px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .sim-app.light .sim-dock { background: #ffffff; border-color: #cbd5e1; }
+
+    .sim-status {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      min-width: 52px;
+    }
+    .sim-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 163, 184, 0.16);
+      color: inherit;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .sim-play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--grad);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+    .sim-speed-btn {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* CONTEÚDO: MODO VÍDEO REAL NO CELULAR */
+    .video-panel-wrap {
+      flex: 1;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-panel-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    .video-fallback {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .video-fallback strong { color: #fff; display: block; margin-bottom: 6px; font-size: 14px; }
+
+    /* FEATURES GRID */
+    .section-title {
+      text-align: center;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 52px;
+    }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
     }
     .card-icon { font-size: 24px; margin-bottom: 10px; }
     .card h3 { font-size: 16px; margin-bottom: 6px; }
     .card p { font-size: 14px; color: var(--muted); }
 
+    /* STACK */
     .stack {
-      text-align: center; padding: 32px 20px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 16px; margin-bottom: 40px;
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 40px;
     }
-    .tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .tags {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
     .tag {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    footer { text-align: center; padding: 24px 0 40px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--border); }
+    footer {
+      text-align: center;
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+    }
     footer a { color: var(--accent); text-decoration: none; }
+
+    /* RESPONSIVIDADE TABLET & MOBILE */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 32px 0 44px;
+        gap: 36px;
+      }
+      .subtitle { margin: 0 auto 24px; }
+      .cta-group { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 14px; }
+      nav { padding: 14px 0; }
+      .btn { width: 100%; }
+      nav .btn { width: auto; padding: 9px 14px; font-size: 13px; }
+      .phone-frame { max-width: 300px; border-radius: 36px; padding: 9px; }
+      .phone-screen { border-radius: 28px; }
+    }
   </style>
 </head>
 <body>
@@ -112,67 +574,105 @@
         Leitor<span>Free</span>
       </a>
       <a class="btn btn-outline" href="https://github.com/lucaslpds10/LeitorFree" target="_blank" rel="noopener">
-        Ver no GitHub
+        GitHub
       </a>
     </nav>
 
-    <section class="hero">
-      <div class="pill">ANDROID NATIVO • 100% OFFLINE • ZERO TELEMETRIA</div>
-      <h1>Transforme qualquer texto em <span>áudio natural</span> no Android.</h1>
-      <p class="subtitle">
-        Um aplicativo leve, gratuito e sem limite de caracteres, desenvolvido em Kotlin com motor nativo Android Text-to-Speech e build automatizado via GitHub Actions.
-      </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="./LeitorFree.apk" download="LeitorFree.apk">
-          ⬇️ Baixar APK (Android)
-        </a>
-        <a class="btn btn-outline" href="#video">
-          🎬 Ver App em Ação
-        </a>
-        <a class="btn btn-outline" href="#demo">
-          ▶️ Testar Voz no Navegador
-        </a>
+    <section class="hero-grid">
+      <!-- TEXTO E DOWNLOAD -->
+      <div>
+        <div class="pill">ANDROID NATIVO • 100% OFFLINE • ZERO TELEMETRIA</div>
+        <h1>Transforme qualquer texto em <span>áudio natural</span> no Android.</h1>
+        <p class="subtitle">
+          Um aplicativo leve, gratuito e sem limite de caracteres, desenvolvido em Kotlin com motor nativo Android Text-to-Speech e build automatizado via GitHub Actions.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="./LeitorFree.apk" download="LeitorFree.apk">
+            ⬇️ Baixar APK (Android)
+          </a>
+          <button class="btn btn-outline" onclick="switchPhoneMode('sim'); document.getElementById('phoneMockup').scrollIntoView({behavior:'smooth'});">
+            📱 Testar no Celular Virtual
+          </button>
+        </div>
+      </div>
+
+      <!-- SIMULADOR DE CELULAR (MOCKUP RESPONSIVO) -->
+      <div class="phone-column" id="phoneMockup">
+        <div class="mode-switcher">
+          <button class="mode-btn active" id="btnModeSim" onclick="switchPhoneMode('sim')">📱 Simulador Interativo</button>
+          <button class="mode-btn" id="btnModeVid" onclick="switchPhoneMode('vid')">🎬 Vídeo do App</button>
+        </div>
+
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-statusbar">
+              <span id="phoneClock">09:41</span>
+              <div class="phone-camera"></div>
+              <span>5G • 100%</span>
+            </div>
+
+            <!-- PAINEL 1: SIMULADOR REAL DO APP -->
+            <div class="phone-panel active" id="panelSim">
+              <div class="sim-app" id="simApp">
+                <div class="sim-header">
+                  <div class="sim-brand">
+                    <div class="sim-logo">L</div>
+                    LeitorFree
+                  </div>
+                  <button class="sim-theme-btn" onclick="toggleSimTheme()" title="Alternar tema">🌓</button>
+                </div>
+
+                <div class="sim-body">
+                  <div class="sim-box">
+                    <textarea id="simEditor">Bem-vindo ao LeitorFree! Toque no botão Play abaixo para testar a leitura sincronizada frase por frase direto neste celular virtual.
+
+No Android, o app funciona 100% offline, permite importar arquivos e ajustar a velocidade e o tom da voz.</textarea>
+                    <div id="simReading"></div>
+                  </div>
+
+                  <div class="sim-chips">
+                    <button class="sim-chip" onclick="loadSimPreset('story')">📖 Conto</button>
+                    <button class="sim-chip" onclick="loadSimPreset('study')">🎓 Estudos</button>
+                    <button class="sim-chip" onclick="loadSimPreset('podcast')">🎙️ Podcast</button>
+                  </div>
+                </div>
+
+                <div class="sim-dock">
+                  <span class="sim-status" id="simStatus">Pronto</span>
+                  <div class="sim-ctrls">
+                    <button class="sim-mini-btn" onclick="simSkip(-1)" title="Anterior">↺</button>
+                    <button class="sim-play-btn" id="simPlayBtn" onclick="simTogglePlay()" title="Reproduzir / Parar">▶</button>
+                    <button class="sim-mini-btn" onclick="simSkip(1)" title="Próxima">↻</button>
+                  </div>
+                  <button class="sim-speed-btn" id="simSpeedBtn" onclick="simCycleSpeed()">1.0x</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAINEL 2: VÍDEO REAL NO CELULAR -->
+            <div class="phone-panel" id="panelVid">
+              <div class="video-panel-wrap">
+                <video id="appVideo" controls playsinline preload="metadata" onerror="handleVideoError()">
+                  <source src="./LeitorFree.mp4" type="video/mp4" onerror="handleVideoError()" />
+                </video>
+                <div class="video-fallback" id="videoFallback">
+                  <strong>Vídeo incompatível com o navegador</strong>
+                  O arquivo <code>LeitorFree.mp4</code> provavelmente foi gravado em H.265 (HEVC). Converta para MP4 (H.264) ou teste o app ao vivo no simulador!
+                  <br /><br />
+                  <button class="btn btn-primary" style="padding:9px 14px; font-size:12px;" onclick="switchPhoneMode('sim')">
+                    Usar Simulador Interativo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-homebar"><span></span></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PLAYER DE VÍDEO -->
-    <section class="demo-section" id="video">
-      <div class="demo-card">
-        <div class="demo-header">
-          <h2>📱 LeitorFree na Prática</h2>
-          <span style="font-size:12.5px; color:var(--muted);">Demonstração real rodando no Android</span>
-        </div>
-        <div class="video-wrap">
-          <video controls playsinline preload="metadata">
-            <source src="./LeitorFree.mp4" type="video/mp4" />
-            <source src="https://github.com/lucaslpds10/LeitorFree/raw/main/LeitorFree.mp4" type="video/mp4" />
-            Seu navegador não suporta reprodução de vídeo.
-          </video>
-        </div>
-      </div>
-    </section>
-
-    <!-- DEMO INTERATIVA -->
-    <section class="demo-section" id="demo">
-      <div class="demo-card">
-        <div class="demo-header">
-          <h2>🔊 Demonstração Interativa (Web Speech API)</h2>
-          <span style="font-size:12.5px; color:var(--muted);">Teste direto aqui sem instalar nada</span>
-        </div>
-        <textarea id="demoText">Olá! Este é o LeitorFree. No aplicativo Android, você ouve textos e arquivos com destaque frase por frase, controle de velocidade e tom de voz, totalmente offline e gratuito.</textarea>
-        <div class="demo-controls">
-          <button class="btn btn-primary" onclick="playDemo()">▶ Ouvir Texto</button>
-          <button class="btn btn-outline" onclick="stopDemo()">⏹ Parar</button>
-          <select id="demoSpeed">
-            <option value="0.85">0.85x</option>
-            <option value="1" selected>1.0x (Normal)</option>
-            <option value="1.25">1.25x</option>
-            <option value="1.5">1.5x</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
+    <h2 class="section-title">Recursos do Aplicativo</h2>
     <section class="grid">
       <div class="card">
         <div class="card-icon">⚡</div>
@@ -216,21 +716,147 @@
   </div>
 
   <script>
-    function playDemo() {
+    // Relógio ao vivo na barra do celular
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("phoneClock").textContent = `${hh}:${mm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Alternar entre Simulador Interativo e Vídeo Real
+    function switchPhoneMode(mode) {
+      const isSim = mode === "sim";
+      document.getElementById("panelSim").classList.toggle("active", isSim);
+      document.getElementById("panelVid").classList.toggle("active", !isSim);
+      document.getElementById("btnModeSim").classList.toggle("active", isSim);
+      document.getElementById("btnModeVid").classList.toggle("active", !isSim);
+
+      const vid = document.getElementById("appVideo");
+      if (isSim) {
+        vid.pause();
+      } else {
+        simStop();
+      }
+    }
+
+    function handleVideoError() {
+      document.getElementById("appVideo").style.display = "none";
+      document.getElementById("videoFallback").style.display = "block";
+    }
+
+    // Motor do Simulador Interativo (destaque frase por frase)
+    let simSentences = [];
+    let simIdx = 0;
+    let simPlaying = false;
+    let simRate = 1.0;
+
+    const simEditor = document.getElementById("simEditor");
+    const simReading = document.getElementById("simReading");
+    const simPlayBtn = document.getElementById("simPlayBtn");
+    const simStatus = document.getElementById("simStatus");
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function simTogglePlay() {
+      if (simPlaying) {
+        simStop();
+        return;
+      }
       if (!("speechSynthesis" in window)) {
         alert("Seu navegador não suporta síntese de voz.");
         return;
       }
-      window.speechSynthesis.cancel();
-      const text = document.getElementById("demoText").value.trim();
+      const text = simEditor.value.trim();
       if (!text) return;
-      const u = new SpeechSynthesisUtterance(text);
+
+      simSentences = text.match(/[^.!?\n]+[.!?\n]*/g)?.map(s => s.trim()).filter(Boolean) || [];
+      if (simIdx >= simSentences.length) simIdx = 0;
+
+      simReading.innerHTML = simSentences.map((s, i) =>
+        `<span class="sim-sentence" id="ss-${i}" onclick="simJump(${i})">${escapeHtml(s)} </span>`
+      ).join("");
+      simEditor.style.display = "none";
+      simReading.style.display = "block";
+
+      simPlaying = true;
+      simPlayBtn.textContent = "⏸";
+      simStatus.textContent = "Lendo";
+      simSpeakCurrent();
+    }
+
+    function simSpeakCurrent() {
+      if (!simPlaying || simIdx >= simSentences.length) {
+        simStop();
+        return;
+      }
+      document.querySelectorAll(".sim-sentence.speaking").forEach(el => el.classList.remove("speaking"));
+      const el = document.getElementById("ss-" + simIdx);
+      if (el) {
+        el.classList.add("speaking");
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(simSentences[simIdx]);
       u.lang = "pt-BR";
-      u.rate = parseFloat(document.getElementById("demoSpeed").value);
+      u.rate = simRate;
+      u.onend = () => {
+        if (simPlaying) {
+          simIdx++;
+          simSpeakCurrent();
+        }
+      };
       window.speechSynthesis.speak(u);
     }
-    function stopDemo() {
+
+    function simStop() {
+      simPlaying = false;
+      simPlayBtn.textContent = "▶";
+      simStatus.textContent = "Pronto";
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      simReading.style.display = "none";
+      simEditor.style.display = "block";
+    }
+
+    function simJump(i) {
+      simIdx = i;
+      simPlaying = true;
+      simPlayBtn.textContent = "⏸";
+      simStatus.textContent = "Lendo";
+      simSpeakCurrent();
+    }
+
+    function simSkip(delta) {
+      if (!simSentences.length) return;
+      simIdx = Math.max(0, Math.min(simSentences.length - 1, simIdx + delta));
+      if (simPlaying) simSpeakCurrent();
+    }
+
+    function simCycleSpeed() {
+      const speeds = [0.85, 1.0, 1.25, 1.5, 1.8];
+      simRate = speeds[(speeds.indexOf(simRate) + 1) % speeds.length] || 1.0;
+      document.getElementById("simSpeedBtn").textContent = simRate.toFixed(1) + "x";
+      if (simPlaying) simSpeakCurrent();
+    }
+
+    function toggleSimTheme() {
+      document.getElementById("simApp").classList.toggle("light");
+    }
+
+    function loadSimPreset(type) {
+      simStop();
+      const presets = {
+        story: "A chuva caía fina sobre a praça quando o trem apitou na estação. Era o início de uma nova jornada, e cada passo parecia leve.",
+        study: "A arquitetura cliente-servidor divide responsabilidades entre quem solicita recursos e quem os processa, garantindo escalabilidade e segurança.",
+        podcast: "Fala pessoal! Bem-vindos a mais um episódio. Hoje estamos testando o LeitorFree, um app Android gratuito que lê textos em voz alta totalmente offline!"
+      };
+      simEditor.value = presets[type];
+      simIdx = 0;
     }
   </script>
 </body>
